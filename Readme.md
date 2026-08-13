@@ -2,13 +2,13 @@
 
 <p align="center">
 
-<img src="Demo/Working-Demonstration.gif" alt="Working Demonstration" width="720">{=html}
+<img src="Demo/Working-Demonstration.gif" alt="Working Demonstration" width="720">
 
 </p>
 
 <p align="center">
 
-<b>{=html}Arduino UNO • MQ-135 • LED Indicators • Buzzer • START /
+<b>Arduino UNO • MQ-135 • LED Indicators • Buzzer • START /
 STOP / RESET</b>{=html}
 
 </p>
@@ -30,11 +30,11 @@ detect changes in the surrounding air.
 The system reads the sensor's analog output and classifies the reading
 into three demonstration conditions:
 
-Condition         Indicator   Buzzer
+Condition       Indicator    Buzzer
 
-🟢 Good       Green LED   One short beep
-🔵 Moderate   Blue LED    Short beep every 4 seconds
-🔴 Poor       Red LED     Repeating alarm
+🟢 Good        Green LED    One short beep
+🔵 Moderate    Blue LED     Short beep every 4 seconds
+🔴 Poor        Red LED      Repeating alarm
 
 The project also includes three push buttons:
 
@@ -111,7 +111,7 @@ Buzzer
 
 Buzzer   Arduino
 
-+       D11
++       ** D11**
 −        GND
 
 Push Buttons
@@ -234,19 +234,19 @@ prototype.
 
 🟢 Good Air Condition
 
-
+<img src="Demo/01-Green.jpeg" alt="Complete Working Demonstration" width="720">
 
 Green LED ON + one short beep
 
 🔵 Moderate Air Condition
 
-
+<img src="Demo/02-Blue.jpeg" alt="Complete Working Demonstration" width="720">
 
 Blue LED ON + beep every 4 seconds
 
 🔴 Poor Air Condition
 
-
+<img src="Demo/03-Red.jpeg" alt="Complete Working Demonstration" width="720">
 
 Red LED ON + repeating alarm
 
@@ -254,7 +254,7 @@ Red LED ON + repeating alarm
 
 <p align="center">
 
-<img src="Demo/Working-Demonstration.gif" alt="Complete Working Demonstration" width="720">{=html}
+<img src="Demo/Working-Demonstration.gif" alt="Complete Working Demonstration" width="720">
 
 </p>
 
@@ -485,35 +485,6 @@ Push Buttons
 
 Embedded Systems
 
-📁 Repository Structure
-
-Smart-Air-Quality-Monitor/
-│
-├── Air-Quality-Code/
-│   └── air_quality_monitor.ino
-│
-├── Demo/
-│   ├── Green.jpg
-│   ├── 02-Blue.jpg
-│   ├── 03-Red.jpg
-│   └── Working-Demonstration.gif
-│
-├── Report/
-│   └── Smart_Air_Quality_Monitoring_Report.pdf
-│
-└── README.md
-
-If your image filenames are different, update the three image paths in
-this README to match the exact filenames in your Demo folder. GitHub
-paths are case-sensitive.
-
-👨‍💻 Author
-
-Manoj R
-
-Information Science and Engineering
-MS Ramaiah Institute of Technology, Bengaluru
-
 📜 License
 
 This project is created for educational and demonstration purposes.
@@ -523,8 +494,33 @@ and non-commercial educational use.
 
 ⭐ Conclusion
 
-The Smart Air Quality Monitoring & Alert System demonstrates how a
-simple sensor, microcontroller, and alert mechanism can be combined to
+The Smart Air Quality Monitoring & Alert System demonstrates a
+complete embedded-system workflow:
+
+Sense → Process → Decide → Indicate → Alert
+
+A simple MQ-135 sensor provides the input, Arduino UNO processes the
+reading, LEDs communicate the condition, and the buzzer provides an
+audio warning.
+
+The project provides a practical starting point for learning Arduino,
+sensors, embedded programming, environmental monitoring, and IoT
+concepts.
+
+## 👨‍💻 Author
+
+<div align="center">
+
+**Manoj Ramesh**
+
+[![GitHub](https://img.shields.io/badge/GitHub-manojrameshdev-181717?style=for-the-badge&logo=github)](https://github.com/manojrameshdev)
+
+*Repository: Smart-Air-Quality-Monitor* 
+
+</div>
+
+
+
 create a practical environmental-monitoring prototype.
 
 The project connects an everyday environmental problem with fundamental
