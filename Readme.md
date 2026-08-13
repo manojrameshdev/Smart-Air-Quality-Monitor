@@ -1,454 +1,536 @@
-````markdown
-# 🌍 Smart Air Quality Monitoring & Alert System
+🌍 Smart Air Quality Monitoring & Alert System
 
-An Arduino UNO-based air quality monitoring system that uses an **MQ-135 gas sensor** to detect changes in surrounding air conditions and provide visual and audio alerts using LEDs and a buzzer.
+<p align="center">
 
-The project is designed as a simple educational prototype to demonstrate how air quality can be monitored in different environments such as **homes, schools, gardens, roads, and industrial areas**.
+<img src="Demo/Working-Demonstration.gif" alt="Working Demonstration" width="720">{=html}
 
----
+</p>
 
-## 📌 Project Overview
+<p align="center">
 
-Air pollution can affect human health and the environment. This project demonstrates a simple way to monitor changes in air quality using an MQ-135 sensor.
+<b>{=html}Arduino UNO • MQ-135 • LED Indicators • Buzzer • START /
+STOP / RESET</b>{=html}
 
-The sensor sends an analog signal to the Arduino UNO. The Arduino processes the sensor reading and classifies the detected condition into three levels:
+</p>
 
-- 🟢 **Good**
-- 🔵 **Moderate**
-- 🔴 **Poor**
+<p align="center">
 
-The system provides both **LED and buzzer alerts** so that the user can understand the air condition without requiring a display or computer.
+A simple, low-cost educational prototype for demonstrating how changes
+in surrounding air can be detected and converted into visual and audio
+alerts.
 
----
-## 🎥 Project Demonstration
+</p>
 
-The system was tested under different air-quality conditions. The LEDs and buzzer provide different indications depending on the sensor reading.
+📌 Overview
 
-### 🟢 Good Air Quality
+The Smart Air Quality Monitoring & Alert System is an Arduino UNO
+based embedded-system project that uses an MQ-135 gas sensor to
+detect changes in the surrounding air.
 
-![Good Air Quality](Demo/01-Green-Good-Air.jpg)
+The system reads the sensor's analog output and classifies the reading
+into three demonstration conditions:
 
-**Indication:**
-- Green LED ON
-- One short beep
-- Normal monitoring condition
+Condition         Indicator   Buzzer
 
----
+🟢 Good       Green LED   One short beep
+🔵 Moderate   Blue LED    Short beep every 4 seconds
+🔴 Poor       Red LED     Repeating alarm
 
-### 🔵 Moderate Air Quality
+The project also includes three push buttons:
 
-![Moderate Air Quality](Demo/02-Blue-Moderate-Air.jpg)
+▶️ START --- starts monitoring
 
-**Indication:**
-- Blue LED ON
-- Short beep every 4 seconds
-- Indicates an increase in the sensor reading
+⏹️ STOP --- stops monitoring and turns outputs OFF
 
----
+🔄 RESET --- returns the system to its initial stopped state
 
-### 🔴 Poor Air Quality
+After the program is uploaded, the project can run without a laptop
+using a USB power bank.
 
-![Poor Air Quality](Demo/03-Red-Poor-Air.jpg)
+Important: This is an educational prototype. The MQ-135 provides a
+raw sensor response and does not directly measure official AQI.
+The thresholds used here are demonstration thresholds based on the
+observed sensor baseline.
 
-**Indication:**
-- Red LED ON
-- Repeating alarm
-- Indicates a high sensor reading
+🎯 Objectives
 
----
+Demonstrate basic environmental air monitoring.
 
-### 🎬 Complete Working Demonstration
+Learn how an analog gas sensor interfaces with Arduino.
 
-The following video demonstrates the complete working of the system, including the MQ-135 sensor, three LED indicators, buzzer, and START/STOP/RESET controls.
+Convert sensor readings into simple condition levels.
 
-**Working Demonstration:** `Demo/Working-Demonstration.mp4`
+Provide both visual and audio alerts.
 
-## 🎯 Objectives
+Build a portable system that can run from a power bank.
 
-- Monitor changes in surrounding air using an MQ-135 sensor.
-- Provide simple visual air-quality indications.
-- Provide audio warnings when air quality becomes worse.
-- Demonstrate air-quality differences between different environments.
-- Build a low-cost and beginner-friendly IoT/embedded system.
-- Demonstrate the basic use of sensors with Arduino.
+Demonstrate how air conditions can vary between different
+environments.
 
----
+Create a simple project suitable for science exhibitions and
+beginner IoT/embedded-systems learning.
 
-## 🧰 Components Used
+🧰 Components
 
-| Component | Quantity |
-|---|---:|
-| Arduino UNO SMD | 1 |
-| MQ-135 Air Quality Sensor | 1 |
-| Green LED | 1 |
-| Blue LED | 1 |
-| Red LED | 1 |
-| LED Resistors | 3 |
-| SEW 1201 Buzzer | 1 |
-| Push Buttons | 3 |
-| Breadboard | 1 |
-| Jumper Wires | As required |
-| USB Power Bank | 1 |
+Component           Quantity    Purpose
 
----
+Arduino UNO SMD         1       Main controller
+MQ-135 sensor           1       Detects changes in surrounding air
+Green LED               1       Good-condition indication
+Blue LED                1       Moderate-condition indication
+Red LED                 1       Poor-condition indication
+LED resistors           3       Limit LED current
+SEW 1201 buzzer         1       Audio indication / alarm
+Push buttons            3       START, STOP and RESET
+Breadboard              1       Circuit assembly
+Jumper wires       As required  Connections
+USB power bank          1       Portable power
 
-## 🔌 Circuit Connections
+🔌 Circuit Connections
 
-### MQ-135
+MQ-135
 
-| MQ-135 Pin | Arduino UNO |
-|---|---|
-| VCC | 5V |
-| GND | GND |
-| AO | A0 |
-| DO | Not connected |
+MQ-135   Arduino UNO
 
-### LEDs
+VCC      5V
+GND      GND
+AO       A0
+DO       Not connected
 
-| LED | Arduino Pin |
-|---|---|
-| 🟢 Green | D8 |
-| 🔵 Blue | D9 |
-| 🔴 Red | D10 |
+LEDs
 
-Each LED is connected through a suitable resistor.
+LED        Arduino Pin
 
-### Buzzer
+🟢 Green   D8
+🔵 Blue    D9
+🔴 Red     D10
 
-| Buzzer | Arduino |
-|---|---|
-| + | D11 |
-| - | GND |
+Each LED is connected through its resistor to protect the LED.
 
-### Push Buttons
+Buzzer
 
-| Button | Arduino Pin |
-|---|---|
-| START | D2 |
-| STOP | D3 |
-| RESET | D4 |
+Buzzer   Arduino
 
-The buttons use Arduino's internal `INPUT_PULLUP`, so external resistors are not required.
++       D11
+−        GND
 
----
+Push Buttons
 
-## ⚙️ Working Principle
+Button     Arduino Pin   Other Side
 
-The system works in the following sequence:
+▶️ START   D2            GND
+⏹️ STOP    D3            GND
+🔄 RESET   D4            GND
 
-```text
-        Surrounding Air
-              ↓
-          MQ-135 Sensor
-              ↓
-          Analog Signal
-              ↓
-         Arduino UNO
-              ↓
-       Air Condition Check
-              ↓
-      ┌───────┼────────┐
-      ↓       ↓        ↓
-    GOOD   MODERATE    POOR
-      ↓       ↓        ↓
-    🟢 LED   🔵 LED   🔴 LED
-      ↓       ↓        ↓
-  One Beep  Beep/4s   Alarm
-````
+The buttons use Arduino's internal INPUT_PULLUP, so external pull-up
+resistors are not required.
 
-### 1. START
+⚙️ How It Works
 
-Pressing the **START button** begins air-quality monitoring.
+             🌬️ SURROUNDING AIR
+                    │
+                    ▼
+              ┌───────────┐
+              │  MQ-135   │
+              │  SENSOR   │
+              └─────┬─────┘
+                    │ Analog signal
+                    ▼
+              ┌───────────┐
+              │ ARDUINO   │
+              │   UNO     │
+              └─────┬─────┘
+                    │
+          ┌─────────┼─────────┐
+          ▼         ▼         ▼
+       🟢 GOOD   🔵 MODERATE  🔴 POOR
+          │         │         │
+       Green LED  Blue LED  Red LED
+          │         │         │
+       One beep  Beep/4 sec  Alarm
 
-### 2. GOOD CONDITION
+Operating sequence
 
-If the sensor reading is within the good range:
+Power the Arduino using USB.
 
-* 🟢 Green LED turns ON.
-* Buzzer gives **one short beep**.
-* No continuous alarm is produced.
+The system starts in the stopped state.
 
-### 3. MODERATE CONDITION
+Press START.
 
-If the sensor reading increases into the moderate range:
+The MQ-135 reading is continuously checked.
 
-* 🔵 Blue LED turns ON.
-* Buzzer gives a **short beep every 4 seconds**.
+Arduino compares the reading with the demonstration thresholds.
 
-### 4. POOR CONDITION
+The appropriate LED is activated.
 
-If the sensor reading rises above the poor-air threshold:
+The buzzer provides the corresponding audio indication.
 
-* 🔴 Red LED turns ON.
-* Buzzer produces a **repeating alarm**.
+Press STOP to turn the system OFF.
 
-### 5. STOP
+Press RESET to return to the initial stopped state.
 
-Pressing the **STOP button**:
+📊 Demonstration Thresholds
 
-* Turns OFF all LEDs.
-* Turns OFF the buzzer.
-* Stops monitoring.
+During initial testing, the MQ-135 produced a stable indoor reading of
+approximately 69--71, with a baseline of about 70.
 
-### 6. RESET
+The current demonstration logic is:
 
-Pressing **RESET** returns the system to its initial stopped condition.
+Raw MQ-135 Reading Demonstration Condition   LED     Buzzer
 
----
+            `≤ 80` 🟢 Good                   Green   One short beep when entering Good
+           `81–94` 🔵 Moderate               Blue    Beep every 4 seconds
+            `≥ 95` 🔴 Poor                   Red     Repeating alarm
 
-## 📊 Demonstration Thresholds
+⚠️ Important limitation
 
-The MQ-135 provides a raw analog sensor value rather than directly providing an official AQI value.
+These values are not official AQI limits.
 
-During initial testing, the sensor produced a normal indoor reading of approximately **70**.
+The MQ-135 is a broad gas-response sensor. Its raw readings can vary
+with:
 
-For this educational demonstration, the following thresholds are used:
+Sensor warm-up time
 
-| Sensor Reading | Condition | Indication                 |
-| -------------: | --------- | -------------------------- |
-|           ≤ 80 | Good      | 🟢 Green + one beep        |
-|          81–94 | Moderate  | 🔵 Blue + beep every 4 sec |
-|           ≥ 95 | Poor      | 🔴 Red + alarm             |
+Temperature
 
-> **Note:** These thresholds are demonstration values based on the sensor's observed baseline. They are not official AQI limits.
+Humidity
 
----
+Sensor condition
 
-## 🏠🏫🌳🏭 Demonstration Model
+Different gases
 
-The project can be demonstrated using a small environmental model containing:
+Environment and ventilation
 
-* 🏠 House
-* 🏫 School
-* 🌳 Garden
-* 🏭 Factory
+For a certified air-quality system, calibrated sensors and appropriate
+measurement standards would be required.
 
-The MQ-135 can be moved between different locations to demonstrate how environmental conditions can vary.
+🎛️ Controls
 
-### Example Demonstration
+▶️ START
 
-```text
-🏠 HOUSE
-   ↓
-Normal indoor air
-   ↓
-🟢 Good
+Starts the monitoring process.
 
+⏹️ STOP
 
-🌳 GARDEN
-   ↓
-Cleaner environment
-   ↓
-🟢 Good
+Immediately stops monitoring and turns:
 
+Green LED OFF
 
-🏫 SCHOOL / ROAD
-   ↓
-Traffic and dust influence
-   ↓
-🔵 Moderate
+Blue LED OFF
 
+Red LED OFF
 
-🏭 FACTORY
-   ↓
-Demonstration pollution source
-   ↓
-🔴 Poor
-```
+Buzzer OFF
 
-The actual sensor readings may vary depending on the environment.
+🔄 RESET
 
----
+Returns the system to its initial stopped condition so the demonstration
+can be started again.
 
-## 🌫️ Smoke Demonstration
+🎥 Project Demonstration
 
-A small amount of **agarbatti (incense) smoke** can be used as a controlled demonstration of sensor response.
+The following images show the three operating conditions of the physical
+prototype.
 
-When smoke approaches the MQ-135:
+🟢 Good Air Condition
 
-```text
-Normal Air
-    ↓
-Sensor ≈ 70
-    ↓
-🟢 Green
 
-Smoke approaches
-    ↓
-Sensor value increases
-    ↓
+
+Green LED ON + one short beep
+
+🔵 Moderate Air Condition
+
+
+
+Blue LED ON + beep every 4 seconds
+
+🔴 Poor Air Condition
+
+
+
+Red LED ON + repeating alarm
+
+🎬 Complete Working Demonstration
+
+<p align="center">
+
+<img src="Demo/Working-Demonstration.gif" alt="Complete Working Demonstration" width="720">{=html}
+
+</p>
+
+The GIF demonstrates the working prototype and its different LED/buzzer
+responses.
+
+🌫️ Smoke Demonstration
+
+A small amount of agarbatti (incense-stick) smoke can be used as a
+controlled classroom demonstration to show that the MQ-135 responds to
+changes in surrounding air.
+
+Demonstration
+
+Normal room air
+       ↓
+MQ-135 baseline
+       ↓
+🟢 Green indication
+       ↓
+Small amount of incense smoke
+       ↓
+Sensor response increases
+       ↓
 🔵 / 🔴 indication
-```
 
-The smoke should be used only in a small amount and in a well-ventilated area. The burning incense should never be placed directly beside the electronics or sensor.
+Use only a small amount of smoke, keep the flame and hot incense away
+from the electronics, and ensure good ventilation.
 
----
+This demonstrates sensor response to a change in air, not a
+certified AQI measurement.
 
-## 🔋 Standalone Operation
+🏠🏫🌳🏭 Environmental Demonstration Model
 
-After uploading the program, the system does not require a laptop.
+The project can be combined with a small model containing:
 
-It can be powered using a **USB power bank**.
+🏠 House
 
-```text
-       🔋 USB Power Bank
-              │
-              ↓
-       Arduino UNO
-              │
-      ┌───────┼────────┐
-      ↓       ↓        ↓
-   MQ-135    LEDs    Buzzer
-```
+🏫 School
 
-The laptop is only required for:
+🌳 Garden
 
-* Uploading the Arduino program
-* Changing the code
-* Viewing sensor readings through Serial Monitor
+🏭 Factory
 
----
+The sensor can be moved between these areas to explain why air
+conditions may differ.
 
-## 💡 Applications
+Example discussion
 
-This type of system can be used as an educational prototype for:
+🏠 House: cooking fumes, cleaning products and ventilation can
+affect indoor air.
 
-* 🏠 Home air monitoring
-* 🏫 School environmental monitoring
-* 🌳 Parks and gardens
-* 🚗 Traffic and roadside monitoring
-* 🏭 Industrial-area monitoring
-* 🧪 Science exhibitions
-* 👨‍🎓 Student IoT and Arduino projects
+🏫 School: dust, people and nearby traffic can influence the
+surrounding environment.
 
-> Real-world industrial and health applications require calibrated sensors and appropriate air-quality instruments.
+🌳 Garden: open ventilation and vegetation provide a useful
+comparison area.
 
----
+🏭 Factory: industrial activity can create a situation where air
+monitoring becomes important.
 
-## ✅ Advantages
+These are demonstration scenarios; actual air quality depends on the
+specific environment.
 
-* Low-cost prototype
-* Simple circuit
-* Easy to understand
-* No display required
-* Visual and audio alerts
-* Portable
-* Can operate using a power bank
-* Suitable for educational demonstrations
-* Demonstrates real-world sensor applications
+🔋 Standalone Operation
 
----
+The finished project does not require a laptop during demonstration.
 
-## ⚠️ Limitations
+       🔋 USB POWER BANK
+                │
+                ▼
+        ┌──────────────┐
+        │  ARDUINO UNO │
+        └───────┬──────┘
+                │
+       ┌────────┼─────────┐
+       ▼        ▼         ▼
+    MQ-135     LEDs     Buzzer
 
-* MQ-135 provides a raw sensor response and requires calibration for quantitative measurements.
-* It does not directly provide official AQI values.
-* Readings can be affected by temperature, humidity, sensor warm-up, and other gases.
-* The demonstration thresholds are not official pollution standards.
-* It is not suitable as a certified safety or medical monitoring device.
+The laptop is only needed for:
 
----
+Uploading the Arduino program
 
-## 🚀 Future Improvements
+Editing the code
 
-The project can be upgraded with:
+Testing through Serial Monitor
 
-* 📱 Mobile application
-* 🌐 IoT/cloud monitoring
-* 📊 Real-time web dashboard
-* 📟 OLED/LCD display
-* 🌡️ Temperature and humidity sensor
-* 📈 Data logging
-* ☁️ Cloud-based historical data
-* 📍 GPS-based pollution mapping
-* 🔬 Calibrated PM2.5/PM10 sensors
-* 🔔 Remote pollution alerts
+🧪 Testing
 
----
+All major components were tested individually before combining the final
+system.
 
-## 🧑‍💻 Technologies Used
+Component / Function              Test Result
 
-* **Arduino UNO**
-* **Embedded C / Arduino C++**
-* **MQ-135 Gas Sensor**
-* **Digital and Analog Sensors**
-* **LED Indicators**
-* **Buzzer**
-* **Push Buttons**
+Arduino UNO                       ✅ Tested
+Green LED                         ✅ Tested
+Blue LED                          ✅ Tested
+Red LED                           ✅ Tested
+START button                      ✅ Tested
+STOP button                       ✅ Tested
+RESET button                      ✅ Tested
+SEW 1201 buzzer                   ✅ Tested
+MQ-135 analog output              ✅ Tested
+Serial Monitor                    ✅ Tested
+Standalone power-bank operation   ✅ Supported
 
----
+Observed MQ-135 baseline
 
-## 📁 Project Structure
+Typical initial indoor readings during testing:
 
-```text
+69
+70
+70
+71
+70
+70
+71
+70
+
+Approximate baseline:
+
+~70 raw ADC units
+
+🌟 Applications
+
+This educational prototype can demonstrate the concept of air monitoring
+in:
+
+🏠 Homes
+
+🏫 Schools
+
+🌳 Parks and gardens
+
+🚗 Roadside / traffic areas
+
+🏭 Industrial areas
+
+🧪 Science exhibitions
+
+👨‍🎓 Arduino and IoT learning environments
+
+Real industrial and health applications require calibrated and
+appropriate air-quality instruments.
+
+✅ Advantages
+
+Low-cost prototype
+
+Simple circuit
+
+Beginner-friendly
+
+No display required
+
+Visual + audio feedback
+
+Portable
+
+Power-bank compatible
+
+Easy START/STOP/RESET control
+
+Useful for science exhibitions
+
+Can be expanded into an IoT system
+
+⚠️ Limitations
+
+MQ-135 does not directly provide official AQI.
+
+Raw readings require calibration for quantitative measurement.
+
+The sensor responds to multiple gases.
+
+Temperature and humidity can influence readings.
+
+Sensor warm-up affects the response.
+
+Demonstration thresholds are not regulatory limits.
+
+The prototype should not be used as a certified safety or medical
+device.
+
+🚀 Future Improvements
+
+Possible upgrades include:
+
+📟 OLED/LCD display
+
+📱 Mobile application
+
+🌐 Wi-Fi / IoT monitoring
+
+📊 Web dashboard
+
+☁️ Cloud data storage
+
+📈 Historical graphs
+
+🌡️ Temperature and humidity monitoring
+
+🔬 Calibrated PM2.5 / PM10 sensor
+
+📍 GPS-based pollution mapping
+
+🔔 Remote alerts
+
+🔋 Rechargeable battery and enclosure
+
+💻 Technologies Used
+
+Arduino UNO
+
+Arduino C/C++
+
+MQ-135 Gas Sensor
+
+Analog Sensor Reading
+
+Digital Input/Output
+
+LED Indicators
+
+Buzzer
+
+Push Buttons
+
+Embedded Systems
+
+📁 Repository Structure
+
 Smart-Air-Quality-Monitor/
 │
-├── README.md
-│
-├── air_quality_monitor/
+├── Air-Quality-Code/
 │   └── air_quality_monitor.ino
 │
-├── images/
-│   ├── circuit.jpg
-│   ├── project_model.jpg
-│   └── testing.jpg
+├── Demo/
+│   ├── Green.jpg
+│   ├── 02-Blue.jpg
+│   ├── 03-Red.jpg
+│   └── Working-Demonstration.gif
 │
-└── documentation/
-    └── project_report.pdf
-```
+├── Report/
+│   └── Smart_Air_Quality_Monitoring_Report.pdf
+│
+└── README.md
 
----
+If your image filenames are different, update the three image paths in
+this README to match the exact filenames in your Demo folder. GitHub
+paths are case-sensitive.
 
-## 🎥 Project Demonstration
+👨‍💻 Author
 
-Add a video of the working project here:
-
-> Demo video: Coming soon
-
----
-
-## 📸 Project Images
-
-Add your actual project photographs here.
-
-```markdown
-![Project Setup](images/project_model.jpg)
-
-![Circuit](images/circuit.jpg)
-
-![Testing](images/testing.jpg)
-```
-
----
-
-## 👨‍💻 Author
-
-**Manoj R**
+Manoj R
 
 Information Science and Engineering
 MS Ramaiah Institute of Technology, Bengaluru
 
----
-
-## ⭐ Conclusion
-
-The Smart Air Quality Monitoring & Alert System demonstrates how a low-cost sensor and microcontroller can be combined to monitor changes in environmental air conditions.
-
-Although this is an educational prototype and does not provide certified AQI measurements, it provides a simple and effective way to understand **sensors, embedded systems, environmental monitoring, and real-world alert systems**.
-
----
-
-## 📜 License
+📜 License
 
 This project is created for educational and demonstration purposes.
 
-```
+You are welcome to study, modify, and extend the project for learning
+and non-commercial educational use.
 
-### One recommendation before you upload
+⭐ Conclusion
 
-Use the name:
+The Smart Air Quality Monitoring & Alert System demonstrates how a
+simple sensor, microcontroller, and alert mechanism can be combined to
+create a practical environmental-monitoring prototype.
 
-**`Smart-Air-Quality-Monitoring-System`**
+The project connects an everyday environmental problem with fundamental
+embedded-system concepts:
 
-and put your actual **breadboard photo, final model photo, and a short demonstration video/GIF** in the repository. Those will add much more value than the code alone.
-```
+Sense → Process → Decide → Indicate → Alert
+
+It provides a strong foundation for future development into a connected
+IoT-based environmental monitoring system.
